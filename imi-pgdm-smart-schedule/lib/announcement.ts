@@ -39,10 +39,11 @@ export const ANNOUNCEMENT = {
   id: "sheet-year-error-26ju",
   title: "Dear Seniors,",
   message:`There is an error in the ST607 subject section on the Google Sheet due to an incorrect entry by the Program Office.
-,
+  
+  fg,
   videoUrl: null as string | null,
   imageUrl: null as string | null,
   // Example: live from right now until end of day tomorrow (IST).
-  startAt: "2026-11-26T00:00:00+05:30" as string | null,
-  endAt: "2026-11-27T17:59:59+05:30" as string | null,
+  startAt: "2026-11-25T00:00:00+05:30" as string | null,
+  endAt: "2026-11-26T17:59:59+05:30" as string | null,
 };
