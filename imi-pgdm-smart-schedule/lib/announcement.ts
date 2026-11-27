@@ -40,7 +40,7 @@ export const ANNOUNCEMENT = {
   title: "Dear Seniors,",
   message:`There is an error in the ST607 subject section on the Google Sheet due to an incorrect entry by the Program Office.
   
-  fg,
+  fg',
   videoUrl: null as string | null,
   imageUrl: null as string | null,
   // Example: live from right now until end of day tomorrow (IST).
