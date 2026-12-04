@@ -16,25 +16,12 @@ export interface ResolvedSubject {
   faculty?: string;
 }
 
-// A trailing bracket group is only ever treated as a "section" if it's
-// exactly one letter — A, B, or C. After that section group, the only
-// things allowed are:
-//   - more bracket groups that are clearly a TIME RANGE, e.g.
-//     "(8.00-9.30)" or "(11.30-1.00)", or a ROOM, e.g. "(CR1)" — the
-//     sheet often writes "ST607 (C) (8.00 - 9.30) (CR1)", and without
-//     this the time group made the section go undetected, so the class
-//     was wrongly treated as a joint session shown to every section;
-//   - a hyphen-separated tail like "-15:15-16:45" or "-SKJ" (a time
-//     range or faculty initials written after the code, e.g.
-//     "MK631 (B) (CR 2) - 15:15 - 16:45").
-// Any other leftover (a different bracket such as faculty initials, a
-// typo) is still dropped rather than treated as a new subject.
+// The bracket right after the legend code is the section if it is exactly
+// one letter: A, B or C. Whatever follows it (room, time, faculty
+// initials, "Quiz", "Industry Expert", ...) does not change the section.
+// The lookahead keeps joint cells like "(A) & (B)" visible to everyone.
 // Note: `rawCode` is whitespace-stripped and upper-cased before matching.
-const TIME_GROUP = String.raw`[\d:.\-\u2013\u2014]+(?:AM|PM)?`;
-const ROOM_GROUP = String.raw`[^()]*(?:CR|CL|TUTORIAL)[^()]*`;
-const SECTION_ONLY = new RegExp(
-  String.raw`^\(([ABC])\)(?:\((?:${TIME_GROUP}|${ROOM_GROUP})\))*(?:[-\u2013\u2014].*)?$`,
-);
+const SECTION_PREFIX = /^\(([ABC])\)(?!(?:[&,+\/]|AND)\(?[ABC]\b)/;
 
 /**
  * Resolves a raw subject code as it appears in the schedule (sheet 1)
@@ -43,8 +30,8 @@ const SECTION_ONLY = new RegExp(
  * "GM613(B)", "ST506(B)") together with its full name and faculty.
  *
  * - Finds the longest legend code that's a prefix of the raw code.
- * - If everything left over after that is exactly one bracket with a
- *   single letter A, B, or C, it's kept as this offering's section —
+ * - If what's left over starts with a bracket holding a single letter
+ *   A, B, or C, it's kept as this offering's section —
  *   a genuinely different class the student needs to pick between.
  * - Anything else left over is dropped; it doesn't create a new subject.
  * - If nothing in the legend matches (course not listed there yet),
@@ -71,7 +58,7 @@ export function resolveSubjectIdentity(
   }
 
   const remainder = normalized.slice(baseCode.length);
-  const sectionMatch = remainder.match(SECTION_ONLY);
+  const sectionMatch = remainder.match(SECTION_PREFIX);
   const section = sectionMatch ? sectionMatch[1] : undefined;
   const entry = legend[baseCode];
 
