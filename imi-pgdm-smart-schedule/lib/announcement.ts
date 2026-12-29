@@ -37,10 +37,10 @@
 export const ANNOUNCEMENT = {
   enabled: true,
   id: "sheet-year-error-26ju",
-  title: "Dear Seniors,",
-  message:`There is an error in the ST607 subject section on the Google Sheet due to an incorrect entry by the Program Office.
+  title: "Updated Schedule for Term V & Term III",
+  message:`The new schedules for Term V and Term III have been updated in the app.
 
-Program office ke MAA KA BHOS...`,
+You can now select your respective subjects from the Subject Picker to view the updated schedule.`,
   videoUrl: null as string | null,
   imageUrl: null as string | null,
   // Example: live from right now until end of day tomorrow (IST).
