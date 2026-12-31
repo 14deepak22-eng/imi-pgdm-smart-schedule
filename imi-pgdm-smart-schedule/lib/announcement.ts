@@ -38,12 +38,12 @@ export const ANNOUNCEMENT = {
   enabled: true,
   id: "sheet-year-error-26ju",
   title: "Updated Schedule for Term V & Term III",
-  message:`The new schedules for Term V and Term III have been updated in the app.
+  message:`The new schedules for Term VI and Term III have been updated in the app.
 
 You can now select your respective subjects from the Subject Picker to view the updated schedule.`,
   videoUrl: null as string | null,
   imageUrl: null as string | null,
   // Example: live from right now until end of day tomorrow (IST).
   startAt: "2026-12-29T00:00:00+05:30" as string | null,
-  endAt: "2026-12-31T17:59:59+05:30" as string | null,
+  endAt: "2027-01-04T17:59:59+05:30" as string | null,
 };
